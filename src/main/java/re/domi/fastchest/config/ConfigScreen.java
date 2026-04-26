@@ -1,18 +1,17 @@
 package re.domi.fastchest.config;
 
-import net.fabricmc.fabric.impl.event.lifecycle.LoadedChunksCache;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.screen.ScreenTexts;
-import net.minecraft.text.Text;
-import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
 
 public class ConfigScreen extends Screen
 {
-    private static final Text SCREEN_TITLE = Text.literal("FastChest config");
-    private static final Text SIMPLIFIED_ON = Text.literal("Simplified chest: ON");
-    private static final Text SIMPLIFIED_OFF = Text.literal("Simplified chest: OFF");
+    private static final Component SCREEN_TITLE = Component.literal("FastChest config");
+    private static final Component SIMPLIFIED_ON = Component.literal("Simplified chest: ON");
+    private static final Component SIMPLIFIED_OFF = Component.literal("Simplified chest: OFF");
 
     private final Screen parent;
 
@@ -23,57 +22,42 @@ public class ConfigScreen extends Screen
     }
 
     @Override
-    public void init()
+    protected void init()
     {
-        this.addDrawableChild(new ButtonWidget.Builder(
+        this.addRenderableWidget(Button.builder(
             Config.simplifiedChest ? SIMPLIFIED_ON : SIMPLIFIED_OFF,
             button ->
             {
                 Config.simplifiedChest = !Config.simplifiedChest;
-                button.setMessage(Config.simplifiedChest ? SIMPLIFIED_ON : SIMPLIFIED_OFF);
                 Config.write();
+                button.setMessage(Config.simplifiedChest ? SIMPLIFIED_ON : SIMPLIFIED_OFF);
 
-                if (this.client != null)
-                {
-                    this.client.worldRenderer.reload();
-
-                    if (this.client.world != null)
-                    {
-                        //noinspection UnstableApiUsage
-                        ((LoadedChunksCache)this.client.world).fabric_getLoadedChunks().forEach(WorldChunk::updateAllBlockEntities);
-                    }
-                }
+                Minecraft mc = Minecraft.getInstance();
+                mc.levelRenderer.allChanged();
             })
-            .dimensions(this.width / 2 - 100, 50, 200, 20)
+            .bounds(this.width / 2 - 100, 50, 200, 20)
             .build());
 
-        this.addDrawableChild(new ButtonWidget.Builder(
-            ScreenTexts.DONE,
+        this.addRenderableWidget(Button.builder(
+            CommonComponents.GUI_DONE,
             button ->
             {
-                if (this.client != null)
-                {
-                    this.client.setScreen(this.parent);
-                }
+                Minecraft.getInstance().setScreen(this.parent);
             })
-            .dimensions(this.width / 2 - 100, this.height - 50, 200, 20)
+            .bounds(this.width / 2 - 100, this.height - 50, 200, 20)
             .build());
     }
 
     @Override
-    public void close()
+    public void onClose()
     {
-        if (this.client != null)
-        {
-            this.client.setScreen(this.parent);
-        }
+        Minecraft.getInstance().setScreen(this.parent);
     }
 
     @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta)
+    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta)
     {
-        this.renderDarkening(context);
-        context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 5, 0xFFFFFFFF);
-        super.render(context, mouseX, mouseY, delta);
+        super.extractRenderState(context, mouseX, mouseY, delta);
+        context.centeredText(this.font, this.title, this.width / 2, 5, 0xFFFFFFFF);
     }
 }
