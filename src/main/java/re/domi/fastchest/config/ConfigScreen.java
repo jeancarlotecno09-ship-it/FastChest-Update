@@ -33,7 +33,7 @@ public class ConfigScreen extends Screen
                 button.setMessage(Config.simplifiedChest ? SIMPLIFIED_ON : SIMPLIFIED_OFF);
 
                 Minecraft mc = Minecraft.getInstance();
-                mc.levelRenderer.allChanged();
+                mc.levelExtractor.allChanged();
             })
             .bounds(this.width / 2 - 100, 50, 200, 20)
             .build());
@@ -42,7 +42,7 @@ public class ConfigScreen extends Screen
             CommonComponents.GUI_DONE,
             button ->
             {
-                Minecraft.getInstance().setScreen(this.parent);
+                Minecraft.getInstance().setScreenAndShow(this.parent);
             })
             .bounds(this.width / 2 - 100, this.height - 50, 200, 20)
             .build());
@@ -51,7 +51,7 @@ public class ConfigScreen extends Screen
     @Override
     public void onClose()
     {
-        Minecraft.getInstance().setScreen(this.parent);
+        Minecraft.getInstance().setScreenAndShow(this.parent);
     }
 
     @Override
