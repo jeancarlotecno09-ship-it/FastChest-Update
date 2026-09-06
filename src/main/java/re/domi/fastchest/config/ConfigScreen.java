@@ -9,9 +9,17 @@ import net.minecraft.network.chat.Component;
 
 public class ConfigScreen extends Screen
 {
-    private static final Component SCREEN_TITLE = Component.literal("FastChest config");
-    private static final Component SIMPLIFIED_ON = Component.literal("Simplified chest: ON");
-    private static final Component SIMPLIFIED_OFF = Component.literal("Simplified chest: OFF");
+    private static final Component SCREEN_TITLE     = Component.literal("FastChest config");
+    private static final Component GLOBAL_ON        = Component.literal("All chests simplified: ON");
+    private static final Component GLOBAL_OFF       = Component.literal("All chests simplified: OFF");
+    private static final Component NORMAL_ON        = Component.literal("  Normal chest: ON");
+    private static final Component NORMAL_OFF       = Component.literal("  Normal chest: OFF");
+    private static final Component ENDER_ON         = Component.literal("  Ender chest: ON");
+    private static final Component ENDER_OFF        = Component.literal("  Ender chest: OFF");
+    private static final Component TRAPPED_ON       = Component.literal("  Trapped chest: ON");
+    private static final Component TRAPPED_OFF      = Component.literal("  Trapped chest: OFF");
+    private static final Component COPPER_ON        = Component.literal("  Copper chest: ON");
+    private static final Component COPPER_OFF       = Component.literal("  Copper chest: OFF");
 
     private final Screen parent;
 
@@ -24,27 +32,80 @@ public class ConfigScreen extends Screen
     @Override
     protected void init()
     {
+        int centerX = this.width / 2;
+        int startY = 30;
+        int spacing = 24;
+
+        // Toggle global
         this.addRenderableWidget(Button.builder(
-            Config.simplifiedChest ? SIMPLIFIED_ON : SIMPLIFIED_OFF,
+            Config.simplifiedChest ? GLOBAL_ON : GLOBAL_OFF,
             button ->
             {
                 Config.simplifiedChest = !Config.simplifiedChest;
                 Config.write();
-                button.setMessage(Config.simplifiedChest ? SIMPLIFIED_ON : SIMPLIFIED_OFF);
-
-                Minecraft mc = Minecraft.getInstance();
-                mc.levelExtractor.allChanged();
+                button.setMessage(Config.simplifiedChest ? GLOBAL_ON : GLOBAL_OFF);
+                Minecraft.getInstance().levelExtractor.allChanged();
             })
-            .bounds(this.width / 2 - 100, 50, 200, 20)
+            .bounds(centerX - 110, startY, 220, 20)
             .build());
 
+        // Toggle cofre normal
         this.addRenderableWidget(Button.builder(
-            CommonComponents.GUI_DONE,
+            Config.simplifiedNormalChest ? NORMAL_ON : NORMAL_OFF,
             button ->
             {
-                Minecraft.getInstance().setScreenAndShow(this.parent);
+                Config.simplifiedNormalChest = !Config.simplifiedNormalChest;
+                Config.write();
+                button.setMessage(Config.simplifiedNormalChest ? NORMAL_ON : NORMAL_OFF);
+                Minecraft.getInstance().levelExtractor.allChanged();
             })
-            .bounds(this.width / 2 - 100, this.height - 50, 200, 20)
+            .bounds(centerX - 110, startY + spacing, 220, 20)
+            .build());
+
+        // Toggle cofre del Ender
+        this.addRenderableWidget(Button.builder(
+            Config.simplifiedEnderChest ? ENDER_ON : ENDER_OFF,
+            button ->
+            {
+                Config.simplifiedEnderChest = !Config.simplifiedEnderChest;
+                Config.write();
+                button.setMessage(Config.simplifiedEnderChest ? ENDER_ON : ENDER_OFF);
+                Minecraft.getInstance().levelExtractor.allChanged();
+            })
+            .bounds(centerX - 110, startY + spacing * 2, 220, 20)
+            .build());
+
+        // Toggle cofre trampa
+        this.addRenderableWidget(Button.builder(
+            Config.simplifiedTrappedChest ? TRAPPED_ON : TRAPPED_OFF,
+            button ->
+            {
+                Config.simplifiedTrappedChest = !Config.simplifiedTrappedChest;
+                Config.write();
+                button.setMessage(Config.simplifiedTrappedChest ? TRAPPED_ON : TRAPPED_OFF);
+                Minecraft.getInstance().levelExtractor.allChanged();
+            })
+            .bounds(centerX - 110, startY + spacing * 3, 220, 20)
+            .build());
+
+        // Toggle cofre de cobre
+        this.addRenderableWidget(Button.builder(
+            Config.simplifiedCopperChest ? COPPER_ON : COPPER_OFF,
+            button ->
+            {
+                Config.simplifiedCopperChest = !Config.simplifiedCopperChest;
+                Config.write();
+                button.setMessage(Config.simplifiedCopperChest ? COPPER_ON : COPPER_OFF);
+                Minecraft.getInstance().levelExtractor.allChanged();
+            })
+            .bounds(centerX - 110, startY + spacing * 4, 220, 20)
+            .build());
+
+        // Botón Done
+        this.addRenderableWidget(Button.builder(
+            CommonComponents.GUI_DONE,
+            button -> Minecraft.getInstance().setScreenAndShow(this.parent))
+            .bounds(centerX - 100, this.height - 30, 200, 20)
             .build());
     }
 

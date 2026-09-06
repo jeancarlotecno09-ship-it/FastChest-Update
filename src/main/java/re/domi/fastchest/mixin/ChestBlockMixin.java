@@ -5,7 +5,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.TickingBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,19 +29,33 @@ public abstract class ChestBlockMixin extends AbstractChestBlock<ChestBlockEntit
     @Inject(method = "getRenderShape", at = @At("HEAD"), cancellable = true)
     private void replaceRenderType(BlockState state, CallbackInfoReturnable<RenderShape> cir)
     {
-        if (!Config.simplifiedChest)
-        {
+        boolean shouldSimplify;
+
+        if ((Object) this instanceof TrappedChestBlock)
+            shouldSimplify = Config.simplifiedChest && Config.simplifiedTrappedChest;
+        else if ((Object) this instanceof CopperChestBlock)
+            shouldSimplify = Config.simplifiedChest && Config.simplifiedCopperChest;
+        else
+            shouldSimplify = Config.simplifiedChest && Config.simplifiedNormalChest;
+
+        if (!shouldSimplify)
             cir.setReturnValue(RenderShape.INVISIBLE);
-        }
     }
 
     @Inject(method = "getTicker", at = @At("HEAD"), cancellable = true)
     private <T extends BlockEntity> void removeTicker(Level world, BlockState state, BlockEntityType<T> type, CallbackInfoReturnable<TickingBlockEntity> cir)
     {
-        if (Config.simplifiedChest)
-        {
+        boolean shouldSimplify;
+
+        if ((Object) this instanceof TrappedChestBlock)
+            shouldSimplify = Config.simplifiedChest && Config.simplifiedTrappedChest;
+        else if ((Object) this instanceof CopperChestBlock)
+            shouldSimplify = Config.simplifiedChest && Config.simplifiedCopperChest;
+        else
+            shouldSimplify = Config.simplifiedChest && Config.simplifiedNormalChest;
+
+        if (shouldSimplify)
             cir.setReturnValue(null);
-        }
     }
 
     @SuppressWarnings({"DataFlowIssue", "unused"})

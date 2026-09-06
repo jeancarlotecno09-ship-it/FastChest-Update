@@ -26,7 +26,7 @@ public abstract class EnderChestBlockMixin extends AbstractChestBlock<EnderChest
     @Inject(method = "getRenderShape", at = @At("HEAD"), cancellable = true)
     private void replaceRenderType(BlockState state, CallbackInfoReturnable<RenderShape> cir)
     {
-        if (!Config.simplifiedChest)
+        if (!Config.simplifiedChest || !Config.simplifiedEnderChest)
         {
             cir.setReturnValue(RenderShape.INVISIBLE);
         }
@@ -35,7 +35,7 @@ public abstract class EnderChestBlockMixin extends AbstractChestBlock<EnderChest
     @Inject(method = "getTicker", at = @At("HEAD"), cancellable = true)
     private <T extends BlockEntity> void removeTicker(Level world, BlockState state, BlockEntityType<T> type, CallbackInfoReturnable<TickingBlockEntity> cir)
     {
-        if (Config.simplifiedChest)
+        if (Config.simplifiedChest && Config.simplifiedEnderChest)
         {
             cir.setReturnValue(null);
         }
