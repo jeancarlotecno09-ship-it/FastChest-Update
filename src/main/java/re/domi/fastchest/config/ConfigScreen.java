@@ -44,7 +44,6 @@ public class ConfigScreen extends Screen
                 Config.simplifiedChest = !Config.simplifiedChest;
                 Config.write();
                 button.setMessage(Config.simplifiedChest ? GLOBAL_ON : GLOBAL_OFF);
-                Minecraft.getInstance().levelExtractor.allChanged();
             })
             .bounds(centerX - 110, startY, 220, 20)
             .build());
@@ -57,7 +56,6 @@ public class ConfigScreen extends Screen
                 Config.simplifiedNormalChest = !Config.simplifiedNormalChest;
                 Config.write();
                 button.setMessage(Config.simplifiedNormalChest ? NORMAL_ON : NORMAL_OFF);
-                Minecraft.getInstance().levelExtractor.allChanged();
             })
             .bounds(centerX - 110, startY + spacing, 220, 20)
             .build());
@@ -70,7 +68,6 @@ public class ConfigScreen extends Screen
                 Config.simplifiedEnderChest = !Config.simplifiedEnderChest;
                 Config.write();
                 button.setMessage(Config.simplifiedEnderChest ? ENDER_ON : ENDER_OFF);
-                Minecraft.getInstance().levelExtractor.allChanged();
             })
             .bounds(centerX - 110, startY + spacing * 2, 220, 20)
             .build());
@@ -83,7 +80,6 @@ public class ConfigScreen extends Screen
                 Config.simplifiedTrappedChest = !Config.simplifiedTrappedChest;
                 Config.write();
                 button.setMessage(Config.simplifiedTrappedChest ? TRAPPED_ON : TRAPPED_OFF);
-                Minecraft.getInstance().levelExtractor.allChanged();
             })
             .bounds(centerX - 110, startY + spacing * 3, 220, 20)
             .build());
@@ -96,7 +92,6 @@ public class ConfigScreen extends Screen
                 Config.simplifiedCopperChest = !Config.simplifiedCopperChest;
                 Config.write();
                 button.setMessage(Config.simplifiedCopperChest ? COPPER_ON : COPPER_OFF);
-                Minecraft.getInstance().levelExtractor.allChanged();
             })
             .bounds(centerX - 110, startY + spacing * 4, 220, 20)
             .build());
@@ -104,15 +99,25 @@ public class ConfigScreen extends Screen
         // Botón Done
         this.addRenderableWidget(Button.builder(
             CommonComponents.GUI_DONE,
-            button -> Minecraft.getInstance().setScreenAndShow(this.parent))
+            button -> this.applyAndClose())
             .bounds(centerX - 100, this.height - 30, 200, 20)
             .build());
+    }
+
+        private void applyAndClose()
+    {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.levelExtractor != null && mc.level != null)
+        {
+            mc.levelExtractor.allChanged(); // igual que F3+A
+        }
+        mc.setScreenAndShow(this.parent);
     }
 
     @Override
     public void onClose()
     {
-        Minecraft.getInstance().setScreenAndShow(this.parent);
+        applyAndClose();
     }
 
     @Override

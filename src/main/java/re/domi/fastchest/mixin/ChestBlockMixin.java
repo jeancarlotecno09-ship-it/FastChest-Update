@@ -42,21 +42,7 @@ public abstract class ChestBlockMixin extends AbstractChestBlock<ChestBlockEntit
             cir.setReturnValue(RenderShape.INVISIBLE);
     }
 
-    @Inject(method = "getTicker", at = @At("HEAD"), cancellable = true)
-    private <T extends BlockEntity> void removeTicker(Level world, BlockState state, BlockEntityType<T> type, CallbackInfoReturnable<TickingBlockEntity> cir)
-    {
-        boolean shouldSimplify;
-
-        if ((Object) this instanceof TrappedChestBlock)
-            shouldSimplify = Config.simplifiedChest && Config.simplifiedTrappedChest;
-        else if ((Object) this instanceof CopperChestBlock)
-            shouldSimplify = Config.simplifiedChest && Config.simplifiedCopperChest;
-        else
-            shouldSimplify = Config.simplifiedChest && Config.simplifiedNormalChest;
-
-        if (shouldSimplify)
-            cir.setReturnValue(null);
-    }
+    
 
     @SuppressWarnings({"DataFlowIssue", "unused"})
     protected ChestBlockMixin(Properties settings, Supplier<BlockEntityType<? extends ChestBlockEntity>> entityTypeRetriever)

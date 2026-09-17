@@ -32,14 +32,7 @@ public abstract class EnderChestBlockMixin extends AbstractChestBlock<EnderChest
         }
     }
 
-    @Inject(method = "getTicker", at = @At("HEAD"), cancellable = true)
-    private <T extends BlockEntity> void removeTicker(Level world, BlockState state, BlockEntityType<T> type, CallbackInfoReturnable<TickingBlockEntity> cir)
-    {
-        if (Config.simplifiedChest && Config.simplifiedEnderChest)
-        {
-            cir.setReturnValue(null);
-        }
-    }
+    
 
     @SuppressWarnings({"DataFlowIssue", "unused"})
     protected EnderChestBlockMixin(Properties settings, Supplier<BlockEntityType<? extends ChestBlockEntity>> entityTypeRetriever)
