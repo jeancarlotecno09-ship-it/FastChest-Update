@@ -23,7 +23,7 @@ public class ConfigScreen extends Screen
 
     private final Screen parent;
 
-    ConfigScreen(Screen parent)
+    public ConfigScreen(Screen parent)
     {
         super(SCREEN_TITLE);
         this.parent = parent;
@@ -121,9 +121,9 @@ public class ConfigScreen extends Screen
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta)
+    public void extractRenderState(GuiGraphicsExtractor context)
     {
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
         context.centeredText(this.font, this.title, this.width / 2, 5, 0xFFFFFFFF);
     }
 }
