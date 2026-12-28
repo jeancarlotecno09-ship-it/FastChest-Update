@@ -38,3 +38,6 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# Claude Code: configuracion local, no se comparte
+.claude/settings.local.json
