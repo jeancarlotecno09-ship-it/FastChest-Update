@@ -41,3 +41,4 @@ replay_*.log
 
 # Claude Code: configuracion local, no se comparte
 .claude/settings.local.json
+CLAUDE.md
